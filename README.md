@@ -4,7 +4,7 @@ Neste repositório, irei compartilhar todo o processo de criação de um _Dashbo
 
 A ideia é simples: realizar um processo de Extração, Transformação e Carregamento de dados na prática. Este processo é o processo ETL (da sigla em ingês para _Extract, Transform and Load_) é muito comum em Engenharia de Dados e requer a aplicação de diversass habiliades: Acessar API, manipular diferentes tipos de dados, organizá-los, padronizá-los para, finalmente, carregá-los em um produto, que no caso, será um _Dashboard_ em Shiny. 
 
-<p> align= "center
+<p align= "center" >
   <img src="scheme.png" alt="App Screenshot" width="500">
 </p>
 
