@@ -8,8 +8,6 @@ library(lubridate)
 library(sf)
 library(ggplot2)
 
-# https://www.youtube.com/watch?v=MrFxr75Mot8&t=69s 
-# Estudar Paginação API com Limite e Offset
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Criando a função
 # Função para coletar as ocorrências. Nela, os argumentos são os filtros utilizados
