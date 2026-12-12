@@ -8,15 +8,23 @@ A ideia do projeto é realizar um processo de Extração, Transformação e Carr
 
 ## Arquitetura do projeto
 
-O projeto está dividido em quatro etapas:
-         - 1 Extração
-          Aqui é a etapa de construção da função de extração de dados da API do SIMBA, disponível através do script `extract.R`, com laço de paginação e armazenamento dos dados brutos no diretório `data/raw`.
-         - 2 Transformação
-          Nesta etapa, os dados serão organizados e tratados em relação a suas características e tipos, como dados em formato de datas e dados em formatos geoespaciais.
-         - 3 Carregamento
-          Esta etapa requer a criação de um Banco de Dados no PostgreSQL para armazenamento dos dados transformado. Os dados geoespaciais serão armazenados com a extensão PostGIS.
-         - 4 Painel interativo
-          Nesta etapa final, será criado um painel para vizualização dos dados através de um _Dashboard_ interativo.
+O projeto está dividido em quatro etapas principais:
+
+1. Extração
+
+Construção da função de extração de dados da API do SIMBA, disponível no script extract.R. A função utiliza um laço de paginação para recuperar todos os registros disponíveis e armazenar os dados brutos no diretório data/raw.
+
+2. Transformação
+
+Organização e tratamento dos dados extraídos, incluindo a adequação de características e tipos de variáveis, como datas e informações geoespaciais.
+
+3. Carregamento
+
+Criação de um banco de dados PostgreSQL para armazenamento dos dados transformados. Os dados geoespaciais serão armazenados utilizando a extensão PostGIS.
+
+4. Painel interativo
+
+Desenvolvimento de um painel interativo (Dashboard) para visualização e exploração dos dados.
           
 A ideia deste projeto é praticar e desenvolvier algumas habilidades, como: acesso a API pública, manipulação de diferentes tipos de dados, organização e padronização de dados, integração de R com Banco de Dados relacionais, como PostgreSQL e a produção de um _Dashboard_ em Shiny. Sendo, portanto, um projeto desenvolvido inteiramente com ferramentas opnesource.
 
