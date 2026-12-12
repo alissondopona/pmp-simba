@@ -13,7 +13,8 @@ library(purrr)
 library(dplyr)
 
 
-get_ocorrencias <- function(instituicao = NULL, 
+get_ocorrencias <- function(instituicao = NULL,
+                            estado = NULL,
                             municipio = NULL,
                             praia = NULL,
                             data_inicio = NULL,
@@ -39,6 +40,7 @@ get_ocorrencias <- function(instituicao = NULL,
   # Query permite formatação correta da url da API
   query_simba <- list(
     "institution_code" = instituicao,
+    "stateProvince" = estado,
     "municipality" = municipio,
     "beach" = praia,
     "start_date" = data_inicio,
