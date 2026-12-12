@@ -9,7 +9,7 @@ library(ggplot2)
 library(shiny)
 
 # Carregando função auxiliar
-source("R/R_SIMBA.R")
+source("R/extract.R")
 
 ui <- fluidPage(
   selectInput(

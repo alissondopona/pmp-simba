@@ -12,9 +12,9 @@ library(xml2)
 library(purrr)
 library(dplyr)
 
+# O formato da data para consulta é AAAA-MM-DD
 
 get_ocorrencias <- function(instituicao = NULL,
-                            estado = NULL,
                             municipio = NULL,
                             praia = NULL,
                             data_inicio = NULL,
@@ -40,7 +40,6 @@ get_ocorrencias <- function(instituicao = NULL,
   # Query permite formatação correta da url da API
   query_simba <- list(
     "institution_code" = instituicao,
-    "stateProvince" = estado,
     "municipality" = municipio,
     "beach" = praia,
     "start_date" = data_inicio,
@@ -53,31 +52,52 @@ get_ocorrencias <- function(instituicao = NULL,
     "gender" = sexo,
     "limit" = limite,
     "offset" = off_set
-  ) 
+  )
+  
+  # Criando a consulta como lista
   consultas <- list()
+  
+  # Criando o loop para extrair dados e parar até que as respostas venham com menos de 1000
   repeat{
     response <- httr::GET(url_base, query = query_simba)
     httr::stop_for_status(response)
     
     
+    conteudo <- content(response, as = "text", encoding = "UTF-8")
     
-    conteudo <- content(response, as = "text", encoding = "UTF-8") 
-    conteudo <- gsub("<(?![A-Za-z_/?!])", "&lt;", conteudo, perl = TRUE)
-    conteudo <- gsub("&(?!(amp|lt|gt|quot|apos|#[0-9]+|#x[0-9A-Fa-f]+);)", "&amp;", conteudo, perl = TRUE)
+    # Declarando caracteres que podem confundir os padrões de escrita XML impedindo a correta leitura dos dados
+    conteudo <- gsub(
+        "<(?!/?(?:(?:dc|dwc|sdr):[A-Za-z_][\\w.-]*|SimpleDarwinRecordSet|SimpleDarwinRecord)[\\s/>]|\\?xml|!)",
+        "&lt;",
+        conteudo,
+        perl = TRUE
+      )
+    conteudo <- gsub(
+        "&(?!(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9A-Fa-f]+);)",
+        "&amp;",
+        conteudo,
+        perl = TRUE
+      )
     
     dados <- read_xml(conteudo)
+    
+    # Mostrando onde as informações coletadas iniciam
     records <- xml_find_all(dados, "//sdr:SimpleDarwinRecord", ns) 
     
+    # Transformando em Data Frame
     resultado <- map_dfr(records, function(r) {
       campos <- xml_children(r) 
       v <- setNames(xml_text(campos), 
                     xml_name(campos)) 
       as.list(v[!duplicated(names(v))])
     })
+    
     consultas[[length(consultas) + 1]] <- resultado
+    # Mostrando a condição que o loop deve parar.
     if(nrow(resultado) < limite) break
     query_simba$offset <- query_simba$offset + query_simba$limit
     Sys.sleep(0.5)
   }
   bind_rows(consultas) 
 }
+
