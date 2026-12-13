@@ -101,3 +101,23 @@ get_ocorrencias <- function(instituicao = NULL,
   bind_rows(consultas) 
 }
 
+
+# Ajuste o período de consulta
+anos <- 2015:2026 #
+
+# Loop para extrair os dados. Aqui ele vai pegar os dados de 01/01/2015 até 31/12/2026. Mesmo o PMP iniciando em agosto de 2015 e essa consulta sendo feita dia 12/12/2026
+
+dados <- purrr::map_dfr(anos, function(a) {
+  message("Baixando ", a, "...")
+  get_ocorrencias(
+    data_inicio = paste0(a, "-01-01"),
+    data_final  = paste0(a, "-12-31")
+  )
+})
+
+# Salvando os dados brutos
+saveRDS(dados, 
+        file.path("/home/alisson/MEGA/Projects/pmp-simba/data/raw/simba_data_raw.rds"))
+
+
+# Preciso pensar em como fazer a atualização do banco de dados sem precisar extrair tudo novamente, começando de onde parei. Para ai sim ser um pipeline.

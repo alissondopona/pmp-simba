@@ -2,4 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
-/data
+/data/processed/simba_processed.rds
+/data/raw/simba_data_raw.rds
+modelo_conceitual.pdf

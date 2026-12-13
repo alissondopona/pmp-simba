@@ -40,6 +40,19 @@ Desenvolvimento de um painel interativo (_dashboard_) para visualização e expl
 
 _Status: desenvolvendo o postgresql para o armazenamento dos dados_
 
+## Banco de dados
+
+Modelo conceitual do banco de dados para armazenar as informações extraídas da API
+
+<p>
+<img align="center" height="400" width="400" src=https://app.brmodeloweb.com/publicview/6b1eef9c5c411294d3efdc31 />
+</p>
+
+> [!WARNING]
+> Os dados coletados neste projeto não estão amarzenado neste repositório remoto, devido ao impedimento do arquivo .gitignore. 
+>
+> O objetivo é estabelecer o ETL de forma automática, interagindo as funções dos três scrpits para o armazenenamento dos dados diretamente no Banco de Dados
+
 ## Tecnologias utilizadas
 
 - R 4.6.1
