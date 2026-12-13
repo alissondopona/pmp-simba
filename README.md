@@ -45,13 +45,13 @@ _Status: desenvolvendo o postgresql para o armazenamento dos dados_
 Modelo conceitual do banco de dados para armazenar as informações extraídas da API
 
 <p>
-<img align="center" height="400" width="400" src=https://app.brmodeloweb.com/publicview/6b1eef9c5c411294d3efdc31 />
+<img align="center" height="400" width="400" src=modelo_conceitual.png />
 </p>
 
 > [!WARNING]
-> Os dados coletados neste projeto não estão amarzenado neste repositório remoto, devido ao impedimento do arquivo .gitignore. 
+> Os dados coletados durante o desenvolvimento deste projeto não estão amarzenado neste repositório remoto, devido ao impedimento do arquivo .gitignore. 
 >
-> O objetivo é estabelecer o ETL de forma automática, interagindo as funções dos três scrpits para o armazenenamento dos dados diretamente no Banco de Dados
+> O objetivo é estabelecer o ETL de forma automática, interagindo as funções dos três scrpits para o armazenenamento dos dados diretamente no Banco de Dados, sem precisar de armazenamento em arquivos.
 
 ## Tecnologias utilizadas
 
