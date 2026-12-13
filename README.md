@@ -44,8 +44,8 @@ _Status: desenvolvendo o postgresql para o armazenamento dos dados_
 
 Modelo conceitual do banco de dados para armazenar as informações extraídas da API
 
-<p align="center>
-  <img " height="500" width="500" src=modelo_conceitual.png />
+<p align="center">
+  <img height="500" width="500" src=modelo_conceitual.png />
 </p>
 
 > [!WARNING]
