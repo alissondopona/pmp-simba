@@ -4,6 +4,8 @@
 # O objetivo desse script é realizar a extração dos dados do Programa de Monitoramento das Prais
 # através da API pública do Sistema de Informação de Monitoramento da Bióta Aquática (SIMBA)
 # construindo uma função para acessar a API com alguns filtros possíveis.
+#
+# Ao salvar a geometria, precisaremos carregar o pacote `sf` para carregar os dados
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -40,9 +42,18 @@
 library(sf)
 library(lubridate)
 library(dplyr)
+library(DBI)
+library(RPostgres)
+library(usethis)
 
+
+# ~~~~~~~~~~ Load environment variables
+readRenviron("~/.Renviron")
+
+# ~~~~~~~~~~ Load the dataset
 
 dados <- readRDS("data/raw/simba_data_raw.rds")
+
 
 dados1 <- dados |> # Retirando NAs
   filter(!is.na(class)) |> # Selecionando as variáveis
@@ -165,11 +176,126 @@ dados1 <- dados |> # Retirando NAs
   ))
 
 
-# Salvando o arquivo
+# ~~~~~~~~~~~ Salvando o arquivo
 saveRDS(dados1, 
         file.path("/home/alisson/MEGA/Projects/pmp-simba/data/processed/simba_processed.rds"))
   
-# Salvando a geometria, nós seremos brigado a carregar o pacote `sf` para carregar os dados.
+# ~~~~~~~~~~~~~~~~~ Creating Database
+con <- DBI::dbConnect(
+  RPostgres::Postgres(),
+  dbname = "postgres",
+  host = Sys.getenv("DB_HOST"),
+  port = 5432,
+  user = Sys.getenv("DB_USER"),
+  password = Sys.getenv("DB_PASSWORD")
+)
+
+DBI::dbExecute(con,
+               "CREATE DATABASE pmp_simba")
+
+dbDisconnect(con)
+
+simba_bd <- DBI::dbConnect(
+  RPostgres::Postgres(),
+  dbname = "pmp_simba",
+  host = Sys.getenv("DB_HOST"),
+  port = 5432,
+  user = Sys.getenv("DB_USER"),
+  password = Sys.getenv("DB_PASSWORD")
+)
+
+dbGetQuery(simba_bd,
+    "CREATE TABLE IF NOT EXISTS public.instituicao
+    (
+    instituicao_id character varying(30) NOT NULL,
+    datasetname character varying(20) NOT NULL,
+    PRIMARY KEY (instituicao_id)
+    );"
+  )
+    
+dbGetQuery(simba_bd,
+    "CREATE TABLE IF NOT EXISTS public.fauna
+    (
+    especie character varying(50) NOT NULL,
+    genero character varying(25),
+    familia character varying(20),
+    ordem character varying(20),
+    classe character varying(20),
+    tax_ranck character varying(50),
+    PRIMARY KEY (especie)
+    );"
+  )
+
+dbGetQuery(simba_bd,
+           "CREATE TABLE IF NOT EXISTS public.ocorrencia
+    (
+    ocorrencia_id integer NOT NULL,
+    sexo character varying(15),
+    habitat character varying(10),
+    estagio_desenvolvimento character varying(15),
+    esforco character varying(15),
+    quantidade_organismo integer,
+    individual_count integer,
+    estado character varying(20),
+    cidade character varying(25),
+    praia character varying(25),
+    lat integer,
+    long integer,
+    data date,
+    instituicao_fk character varying(30),
+    especie_fk character varying(50),
+    PRIMARY KEY (ocorrencia_id)
+    );"
+  )
+
+dbGetQuery(simba_bd,
+    "CREATE TABLE IF NOT EXISTS public.biometria
+    (
+    biometria_id integer NOT NULL,
+    data_biometria date,
+    valor numeric,
+    tipo character varying(25),
+    unidade character varying(15),
+    ocorrencia_id_fk integer,
+    PRIMARY KEY (biometria_id)
+    );"
+  )
+
+
+dbGetQuery(simba_bd,
+    "ALTER TABLE IF EXISTS public.ocorrencia
+    ADD CONSTRAINT intituicao_fk FOREIGN KEY (instituicao_fk)
+    REFERENCES public.instituicao (instituicao_id) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;"
+           )
+
+dbGetQuery(simba_bd,
+    "ALTER TABLE IF EXISTS public.ocorrencia
+    ADD CONSTRAINT especie_fk FOREIGN KEY (especie_fk)
+    REFERENCES public.fauna (especie) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;"
+    )
+
+dbGetQuery(simba_bd,
+    "ALTER TABLE IF EXISTS public.biometria
+    ADD CONSTRAINT ocorrencia_id_fk FOREIGN KEY (ocorrencia_id_fk)
+    REFERENCES public.ocorrencia (ocorrencia_id) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;"
+    )
+
+
+
+# Para adicionar o dataframe no banco de dados
+# dbAppendTable(simba_bd, "instituicao", instituicao)
+
+
+
 
 
 
