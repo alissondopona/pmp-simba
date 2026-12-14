@@ -34,11 +34,11 @@ Desenvolvimento de um painel interativo (_dashboard_) para visualização e expl
 
 - [x] Função de extração da API
 - [x] Limpeza e transformação dos dados
-- [ ] Criação e integração do BD PostgreSQL
+- [x] Criação e integração do BD PostgreSQL
 - [ ] Automatização do ETL (_Pipeline_)
 - [ ] Desenvolvimento do _dashboard_ Shiny
 
-_Status: desenvolvendo o postgresql para o armazenamento dos dados_
+_Status: Criando integração do banco de dados com o Shiny_
 
 ## Banco de dados
 
